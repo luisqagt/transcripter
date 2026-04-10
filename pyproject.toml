@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-transcript-tool"
+version = "0.1.0"
+description = "CLI tool for fetching YouTube transcripts and generating summaries using Claude"
+requires-python = ">=3.10"
+dependencies = [
+    "youtube-transcript-api>=1.0.0",
+    "anthropic>=0.40.0",
+    "click>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+yt-transcript = "youtube_transcript_tool.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
